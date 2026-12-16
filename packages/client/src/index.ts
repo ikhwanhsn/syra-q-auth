@@ -8,10 +8,10 @@ import {
 export interface ClientOptions {
   baseUrl: string;
   /**
-   * The service you mean to sign in to, "api.syraa.fun" by default. The client refuses a challenge
+   * The host name of the service you mean to sign in to. The client refuses a challenge
    * for any other audience, so a server you visit cannot pass your signature on to another one.
    */
-  aud?: string;
+  aud: string;
   fetch?: typeof fetch;
   /** Extra headers, for example the simulation switch on a demo server. */
   headers?: Record<string, string>;
@@ -43,8 +43,7 @@ async function call<T>(o: ClientOptions, path: string, body?: object): Promise<T
 
 async function challenge(o: ClientOptions, wallet: string) {
   const c = await call<{ nonce: string; aud: string }>(o, `/pq/challenge?wallet=${wallet}`);
-  const expected = o.aud ?? "api.syraa.fun";
-  if (c.aud !== expected) throw new Error(`the server asked for a signature for "${c.aud}", expected "${expected}"`);
+  if (c.aud !== o.aud) throw new Error(`the server asked for a signature for "${c.aud}", expected "${o.aud}"`);
   return { nonce: c.nonce, aud: c.aud, issuedAt: new Date().toISOString() };
 }
 

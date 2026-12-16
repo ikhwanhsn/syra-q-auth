@@ -2,10 +2,12 @@ import type { AddressInfo } from "node:net";
 import { randomBytes } from "node:crypto";
 import { createDemoApp, SqliteStore } from "@syra-q-auth/server";
 
+export const DEMO_AUD = "app.example";
+
 /** Runs the demo server inside this process, with an empty in-memory database and a random secret. */
 export async function startLocalDemo() {
   const store = new SqliteStore(":memory:");
-  const app = createDemoApp({ store, sessionSecret: randomBytes(32).toString("hex") });
+  const app = createDemoApp({ aud: DEMO_AUD, store, sessionSecret: randomBytes(32).toString("hex") });
   const server = app.listen(0, "127.0.0.1");
   await new Promise((resolve) => server.once("listening", resolve));
   return {
@@ -28,7 +30,7 @@ export const getJson = async (baseUrl: string, path: string, token?: string, hea
   return { status: res.status, body: (await res.json().catch(() => null)) as Record<string, unknown> | null };
 };
 
-/** A mock $SYRA balance on the demo server, so the holder-tier quote has something to show. */
+/** A mock token balance on the demo server, so the holder-tier quote has something to show. */
 export const setMockBalance = (baseUrl: string, wallet: string, balance: number) =>
   fetch(new URL("/demo/mock-balance", baseUrl), {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet, balance }),

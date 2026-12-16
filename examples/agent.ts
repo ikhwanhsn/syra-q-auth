@@ -3,6 +3,7 @@
  *
  *   npm run agent                                          local demo server, throwaway wallet
  *   npm run agent -- --base-url http://127.0.0.1:8787      a running demo server
+ *   npm run agent -- --base-url <url> --aud <host name>    a server that signs in for another name
  *   npm run agent -- --keypair <file.json>                 your own test wallet
  *   npm run agent -- --probe https://host/route            also ask a real route for its price
  *
@@ -12,11 +13,12 @@ import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { createQAuthSession, enroll, prepareCommitment } from "@syra-q-auth/client";
 import { ML_DSA_44, schemeIdText, toBase58, toHex } from "@syra-q-auth/core";
-import { getJson, setMockBalance, startLocalDemo, throwawaySeed } from "./lib/local-demo.ts";
+import { DEMO_AUD, getJson, setMockBalance, startLocalDemo, throwawaySeed } from "./lib/local-demo.ts";
 
 const { values: args } = parseArgs({
-  options: { "base-url": { type: "string" }, keypair: { type: "string" }, probe: { type: "string" } },
+  options: { "base-url": { type: "string" }, aud: { type: "string", default: DEMO_AUD }, keypair: { type: "string" }, probe: { type: "string" } },
 });
+const { aud } = args;
 const local = args["base-url"] ? null : await startLocalDemo();
 const baseUrl = args["base-url"] ?? local!.baseUrl;
 const keypair = args.keypair
@@ -35,10 +37,10 @@ try {
   console.log("\n2. Enroll the root with the demo server (see examples/onchain.test.ts for the registry itself)");
   const known = await getJson(baseUrl, `/pq/enrollment/${wallet}`);
   if (known.body?.root === toHex(commitment.root)) console.log("   already enrolled with this root");
-  else console.log(`   enrolled at ${(await enroll({ baseUrl, keypair, commitment })).enrolledAt}`);
+  else console.log(`   enrolled at ${(await enroll({ baseUrl, aud, keypair, commitment })).enrolledAt}`);
 
   console.log("\n3. Sign a fresh challenge with ML-DSA-44 and Ed25519");
-  const session = await createQAuthSession({ baseUrl, keypair, commitment });
+  const session = await createQAuthSession({ baseUrl, aud, keypair, commitment });
   console.log(`   session until ${session.expiresAt}  pqVerified=${session.pqVerified}  edVerified=${session.edVerified}`);
 
   console.log("\n4. Ask a hybrid route for its price (mock balance and price, no payment)");

@@ -1,6 +1,6 @@
 import { type Attempt, createQAuthEngine, json, type QAuthOptions } from "./engine.ts";
 
-/** Same tiers as Syra's holder pricing. The balances are mock data, no chain is read. */
+/** Example holder tiers. The balances are mock data, no chain is read. */
 const TIERS = [
   { tier: "whale", min: 10_000_000, discount: 0.3 },
   { tier: "gold", min: 1_000_000, discount: 0.2 },
@@ -10,7 +10,7 @@ const TIERS = [
 const LIST_PRICE_USD = 0.01;
 
 export interface DemoOptions extends Omit<QAuthOptions, "onAttempt" | "allowSimulation"> {
-  /** Mock $SYRA balance by wallet. */
+  /** Mock token balance by wallet. */
   mockBalances?: Map<string, number>;
 }
 

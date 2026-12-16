@@ -22,7 +22,7 @@ Needs Node 22.13 or later.
 
 ```bash
 npm install
-npm test              # 74 tests, no network
+npm test              # 75 tests, no network
 npm run web           # the demo page, on http://127.0.0.1:5178
 npm run attacker      # the Q-Day simulation in a terminal
 npm run agent         # an agent signs in with its keypair

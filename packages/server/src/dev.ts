@@ -17,7 +17,9 @@ const registry = programId
   ? new OnchainRegistry({ programId, rpcUrl: process.env.QAUTH_RPC_URL ?? "https://api.devnet.solana.com" })
   : undefined;
 const port = Number(process.env.PORT ?? 8787);
-const app = createDemoApp({ store: new SqliteStore(process.env.QAUTH_DB ?? "qauth-demo.db"), sessionSecret: secret, registry });
+const app = createDemoApp({
+  aud: process.env.QAUTH_AUD ?? "app.example", store: new SqliteStore(process.env.QAUTH_DB ?? "qauth-demo.db"), sessionSecret: secret, registry,
+});
 app.listen(port, "127.0.0.1", () =>
   console.log(`Syra Q-Auth demo server on http://127.0.0.1:${port} (simulation enabled, roots from ${registry ? "Solana" : "this server"})`),
 );

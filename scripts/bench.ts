@@ -6,7 +6,7 @@ import {
   buildSessionRequest, deriveCommitment, ML_DSA_44, parseSessionRequest, SCHEMES, toHex, verifySession,
 } from "@syra-q-auth/core";
 
-const aud = "api.syraa.fun";
+const aud = "app.example";
 const random = (n: number) => new Uint8Array(randomBytes(n));
 
 /** Every run gets its own input from `prepare`, made outside the timed part, so nothing is reused. */

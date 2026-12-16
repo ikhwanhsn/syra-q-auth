@@ -53,7 +53,7 @@ export interface QAuthOptions {
   /** At least 32 bytes, from process.env.QAUTH_SESSION_SECRET. */
   sessionSecret: string;
   /** The audience clients sign for: your API's host name. */
-  aud?: string;
+  aud: string;
   /**
    * Honour the `X-QAuth-Sim: ed_untrusted` header. Off by default, and must stay off in
    * production: in the simulation a session needs no Ed25519 signature.
@@ -103,7 +103,8 @@ async function readBody(request: Request): Promise<Body | Response> {
 
 export function createQAuthEngine(options: QAuthOptions) {
   const { store, registry } = options;
-  const aud = options.aud ?? "api.syraa.fun";
+  const { aud } = options;
+  if (!aud) throw new Error("aud is required: the host name your clients sign in to");
   const now = options.now ?? Date.now;
   const tokens = new TokenIssuer(options.sessionSecret, aud);
 

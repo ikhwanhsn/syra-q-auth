@@ -10,7 +10,7 @@ import {
 } from "@syra-q-auth/core";
 import { type Attempt, CHALLENGE_TTL_MS, createQAuth, SESSION_TTL_MS, SqliteStore, TokenIssuer } from "../src/index.ts";
 
-const AUD = "api.syraa.fun";
+const AUD = "app.example";
 const SECRET = "test-only-session-secret-0123456789abcdef";
 const SIM = { "x-qauth-sim": "ed_untrusted" };
 
@@ -261,6 +261,12 @@ describe("tokens", () => {
     expect(new TokenIssuer(SECRET + "x", AUD).verify(token, clock)).toBeNull();
     expect(new TokenIssuer(SECRET, "other").verify(token, clock)).toBeNull();
     expectRefused(await get("/hybrid"), "token");
+  });
+
+  it("need an audience, so no server runs under someone else's name", () => {
+    for (const aud of [undefined, ""]) {
+      expect(() => createQAuth({ store, sessionSecret: SECRET, aud: aud as string })).toThrow(/aud is required/);
+    }
   });
 
   it("need a long secret", () => {
