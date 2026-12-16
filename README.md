@@ -2,6 +2,8 @@
 
 Post-quantum Sign-In with Solana, backed by the Solana PQ Key Registry.
 
+**Live demo: [syra-q-auth.vercel.app](https://syra-q-auth.vercel.app)**
+
 > **Experimental and unaudited.** This uses young cryptography libraries and has had no security review. Do not use it to guard anything of value.
 
 A Solana address is an Ed25519 public key. When a wallet signs in to an app, the app's own server checks an Ed25519 signature. Solana's post-quantum upgrade changes what the chain accepts. It does not change that server, so every app with a wallet login has to upgrade on its own.
