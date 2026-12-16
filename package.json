@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Experimental post-quantum Sign-In with Solana, backed by the Solana PQ Key Registry",
+  "author": "Syra (https://syraa.fun)",
   "license": "MIT",
   "type": "module",
   "engines": {

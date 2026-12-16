@@ -88,7 +88,7 @@ export function startDevnet() {
     status(found ? "This wallet is already registered. Enter its recovery code to sign in." : "Connected. This wallet has no root on devnet yet.");
   }
 
-  const throwaway = el("button", "Use a throwaway wallet") as HTMLButtonElement;
+  const throwaway = el("button", "Use a throwaway wallet", "btn ghost") as HTMLButtonElement;
   throwaway.type = "button";
   throwaway.addEventListener("click", act("Making a wallet and asking the devnet faucet for SOL…", async () => {
     const signer = keypairSigner(crypto.getRandomValues(new Uint8Array(32)));
@@ -117,7 +117,7 @@ export function startDevnet() {
   watchWallets((names) => {
     $("wallets").replaceChildren(
       ...names.map((name) => {
-        const b = el("button", name, "primary") as HTMLButtonElement;
+        const b = el("button", name, "btn flare") as HTMLButtonElement;
         b.type = "button";
         b.addEventListener("click", act(`Waiting for ${name}…`, async () => use(await connectWallet(name), name)));
         return b;

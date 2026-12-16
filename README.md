@@ -2,7 +2,7 @@
 
 Post-quantum Sign-In with Solana, backed by the Solana PQ Key Registry.
 
-**Live demo: [syra-q-auth.vercel.app](https://syra-q-auth.vercel.app)**
+**Live demo: [syra-q-auth.vercel.app](https://syra-q-auth.vercel.app)** · Built by [Syra](https://syraa.fun)
 
 > **Experimental and unaudited.** This uses young cryptography libraries and has had no security review. Do not use it to guard anything of value.
 
@@ -180,6 +180,15 @@ Nothing has to be switched on when Ed25519 breaks, because a Q-Auth session alwa
 - JavaScript cannot promise constant-time code or wiped memory.
 - The simulation header works only with `allowSimulation: true`. Sessions made under it are marked and refused everywhere else. Keep it off in production.
 
+## Roadmap
+
+Plans, in order and without dates. The registry's schedule is Solana's to set, and no audit is booked yet.
+
+1. **Built for the hackathon:** the registry client, sign-in with two keys, support for browser wallets and agents, and the devnet demo.
+2. **Next:** packages on npm, a challenge store for apps on many servers, and tests with the most used wallets.
+3. **When Solana ships the official registry:** move from our devnet copy to its program ID, and follow any change to the specification.
+4. **Before production:** an independent audit. Then Syra plans to be the first app to sign its users in with Q-Auth.
+
 ## What is new here
 
 Everything in this repository was built for the Quantum Solana hackathon: the TypeScript registry client, the sign-in protocol, the server, the client, the simulation and the page. The exceptions are the files listed under License.
@@ -191,3 +200,5 @@ Built on [@noble/post-quantum](https://github.com/paulmillr/noble-post-quantum) 
 ## License
 
 MIT. These files come from the Solana PQ Key Registry under Apache-2.0: the vectors in [packages/core/src/kat](packages/core/src/kat/README.md), the fixtures in `packages/core/test/fixtures`, and its compiled program in [examples/fixtures](examples/fixtures/README.md).
+
+The page uses Commit Mono, under the [SIL Open Font License](web/public/fonts/CommitMono-OFL.txt), and loads General Sans from Fontshare. The Syra name and logo are not covered by the MIT license.
