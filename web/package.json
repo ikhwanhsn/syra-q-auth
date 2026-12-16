@@ -1,0 +1,18 @@
+{
+  "name": "@syra-q-auth/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@syra-q-auth/client": "0.1.0",
+    "@syra-q-auth/core": "0.1.0",
+    "@syra-q-auth/server": "0.1.0"
+  }
+}

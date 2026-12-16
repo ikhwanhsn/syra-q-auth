@@ -1,0 +1,43 @@
+{
+  "measuredAt": "2026-12-16T04:17:34.180Z",
+  "machine": "Apple M5, darwin arm64, Node v24.19.0",
+  "method": "median after warm-up, new key and message for every run, pure JavaScript (@noble/post-quantum 0.8.0), single thread",
+  "schemes": [
+    {
+      "name": "ML-DSA-44",
+      "publicKeyBytes": 1312,
+      "signatureBytes": 2420,
+      "proofBytes": 160,
+      "requestBytes": 5676,
+      "keygenMs": 0.09,
+      "signMs": 0.24,
+      "verifyMs": 0.08,
+      "serverCheckMs": 0.9,
+      "runs": 300
+    },
+    {
+      "name": "FN-DSA-R3-512",
+      "publicKeyBytes": 897,
+      "signatureBytes": 666,
+      "proofBytes": 160,
+      "requestBytes": 2781,
+      "keygenMs": 50.51,
+      "signMs": 1.05,
+      "verifyMs": 0.27,
+      "serverCheckMs": 1.14,
+      "runs": 15
+    },
+    {
+      "name": "SLH-DSA-SHA2-128s",
+      "publicKeyBytes": 32,
+      "signatureBytes": 7856,
+      "proofBytes": 160,
+      "requestBytes": 11217,
+      "keygenMs": 43.12,
+      "signMs": 354.07,
+      "verifyMs": 0.86,
+      "serverCheckMs": 2,
+      "runs": 15
+    }
+  ]
+}

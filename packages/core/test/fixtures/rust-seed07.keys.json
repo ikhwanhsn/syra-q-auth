@@ -1,0 +1,22 @@
+{
+  "format": "solana-pq-key-registry/v1/keys",
+  "wallet": "GmaDrppBC7P5ARKV8g3djiwP89vz1jLK23V2GBjuAEGB",
+  "keySet": "0x0101=1,0x0301=1",
+  "root": "BNc7I+egPVnMBHsgFzCBl/yHEDI4C0ouwzUyLw3c8P4=",
+  "keys": [
+    {
+      "schemeId": "0x0101",
+      "scheme": "MlDsa44",
+      "keyIndex": 0,
+      "publicKey": "YsLlS2BJFC9cY/va3409UHxTeQkLqhC2gnBVFUD7gGJXOBrZgk0koCdFHJiVNWuKW/V5pMpCeDOAio47EtGCcqWsWWZOhudzLd6eJjqBHgPHaNMrzWZgwguPvouCQCwCMQSiKJm3Dp2Ywoz0i8S2HcG6QaCcXsu7h4bydYIALIYkYphugypUqOmLAc+zAeTOKHvca8zKJn4goivYaSxU9KhpyUUMqAVr1r9gY5OpN7UL3f+CeBsl2Ew53QEnirX+vd7E/eMbXhaRXyHk5qx2MnwHnARjDxBzdn3a5iTjJR6ORYg81jqeOL5HjSs9/Y2c1CM49A/aTVTD1eQdFrPcWZiwYoEXov35BE0cL6nui3OZWrVo60jkuySECRuj8VkELsg6OJ7CM9RJ1Jz2zmhgLwgLMrThzcvddXt4MvrytIDfNopszy/2jL8h5gkxF52SiCGDzDOcl871enG+xdwD4PXSl/mW3TMpqRTZ1AbuFcxNHSiziFlN4knd5VipWWQgVmG6CrPxL3ZfMv3pNg2I/kMI5qrK/SqbbVfXdOLL558tOWFNGbsQFnublAI8EhYXFBKMLbGVekc4P/EfQ5vGWZZ1tdoDewstuNBocB8KAtnjH3BC1oNjsCBAzHBb+oO3bwSzRmHhrtTlTmKCgAfrkGlvsCQwxSdWB/Dt9QwdOaUw5fUCPbNNwet+yC0OkXKFAIRhaqhTzwVz4S/AvgfwTu+xgSZDOjK1DC5W9NhMzH7vIo21ZhFTvGHNMQrnsMWx4iOqNUxH0pPL8OI339JCb8hW2L8pogbCMcB1Xr+XZKLAt7BCdhFqHeDVXgweFv2vzwVGv2bmz2Ju3Yyb6cp8qMCHEPDsS12OE5lUNOrrthpe5llWDk4y2HeGGsBZSAs0Dl+o5avM9KGiK7V84HmxV0e5W8w1IXOapZBmpSYH7kOAsBCRiAAo2xPh+GIzECOUHrbXeeG63lhWPxyWO2GSkwD+KaB/IurdQDVrr37tvAM/BMzjtEbwntGSaGvzYJOApJYSrJ9KPVTZCm5GapKlfyO2QYNTgDXwPBcc5sTR+bQrZiRJPSgW3QDNW7kWyQuKEQNMYcIt2VHb4nwLEbO6caD4sG/N7T8PS4tr/GY7Mau4XkHI8vODJW1XcZ8cP2KBZD20NiW0tJX/PvJokDMgIg7z36teHLWrpT3FaPWqCcBrchD12Jm0ODr66njP4a/zdHp+kWpf2b0xuu2BK7g8CAsPxtHVKWbHXi5HC2tZJBqUtKaHI85VnhggqSEgTy1mgsOLk0+Wm/hqZX1aHH3VOac1tNVASeLZBebvtjzByPuZr5drEPKhPLdAq+VHiSdDswkQ3lQOtRi7eqmt4i4hm5iRXbUJAbSiA5rNvwvc0pNJtP0wsertfzbazYf1VW+tRpaQtGYTbkpH/GA/ZhuFsKPWnJ3gCqAF7p/CGXegOP8sdzYVopv94cI2g2ZQvaq3NpgmaFNCmSMfrzjIJSW4qRp1YiK8QPtOLgLPS6nlflwbLkzt5IwnTOQ24bR29cixw+9T7wfMDh+wouY54G7z/a3QJSx0BhTSrTQETGBTnBIawZ6qNJ9S+OGS5YgsE8gcPGk1lm7RbZlk2w/9tE7bQ/tQwBGPKkvJ/LZ9u1ajQgOtqLUZUpjhp9gO2p0lwtYBXMNHMD/MU6U0NhQ8Orrw8gEqnnSGW0s86TQKIok42cdhyj+SO59mYusMSC305GgqcoCgK1h3OafxhpaRJQ0VXw==",
+      "imported": false
+    },
+    {
+      "schemeId": "0x0301",
+      "scheme": "SlhDsaSha2_128s",
+      "keyIndex": 0,
+      "publicKey": "HvOGqGmiezwx84p3B2NHGYylF2f6iRzH3u8pD2bo0g0=",
+      "imported": false
+    }
+  ]
+}

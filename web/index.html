@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Syra Q-Auth: post-quantum Sign-In with Solana</title>
+    <meta name="description" content="Solana's post-quantum upgrade will not change how your server checks wallet logins. Q-Auth adds a post-quantum key to that check, read from the Solana PQ Key Registry." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <strong>Syra Q-Auth</strong>
+      <nav><a href="#q-day">Q-Day</a><a href="#devnet">Devnet</a><a href="#use">Use it</a><a href="#cost">Cost</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Solana's quantum upgrade won't fix your login.</h1>
+        <p class="lede">When a wallet signs in to an app, the app's own server checks an Ed25519 signature. No change to the chain reaches that check. Q-Auth adds a post-quantum key to it, read from the Solana PQ Key Registry.</p>
+        <p class="note">Built for the Quantum Solana hackathon. Experimental and unaudited.</p>
+      </section>
+
+      <section id="q-day" aria-labelledby="q-day-h">
+        <div class="head">
+          <div>
+            <h2 id="q-day-h">Q-Day, for one login</h2>
+            <p>Two logins for the same wallet. The attacker has recovered its Ed25519 key but not its seed.</p>
+          </div>
+          <button class="primary" id="run" type="button">Run the simulation</button>
+        </div>
+        <div class="scroll">
+          <table id="matrix">
+            <thead><tr><th scope="col">What happens</th><th scope="col">Today's wallet login</th><th scope="col">Q-Auth</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="run-note" aria-live="polite">Simulation: no quantum computer is used. The server code runs in this tab, and each result is its real answer.</p>
+      </section>
+
+      <section id="devnet" aria-labelledby="devnet-h">
+        <h2 id="devnet-h">Try it on devnet</h2>
+        <p>Register a post-quantum root with one transaction, then sign in. The app reads the root from Solana and keeps no list of its own.</p>
+        <p class="closed" id="devnet-closed" hidden>The devnet program is not deployed yet. The repository's tests run this same flow against the registry's own program.</p>
+        <div id="devnet-open">
+          <ol class="steps">
+            <li id="step-wallet">
+              <h3>Connect a wallet</h3>
+              <div class="actions" id="wallets"></div>
+              <p class="note" id="wallet-note"></p>
+            </li>
+            <li id="step-keys">
+              <h3>Make your post-quantum keys</h3>
+              <p>Wallets do not export their seed, so these keys come from a recovery code made in this tab. It is not sent or stored anywhere.</p>
+              <div class="actions"><button type="button" id="new-keys">Make a recovery code</button></div>
+              <form id="open-keys" class="row"><label for="code">Already registered? Enter your recovery code</label><input id="code" autocomplete="off" spellcheck="false" maxlength="44" required /><button>Open keys</button></form>
+              <div id="keys" hidden>
+                <p class="code" id="recovery"></p>
+                <div class="actions"><button type="button" id="copy">Copy</button></div>
+                <p class="note">Save it now. Without it, you cannot sign in or change the registration.</p>
+                <p class="note">Root: <code id="root"></code></p>
+              </div>
+            </li>
+            <li id="step-register">
+              <h3>Register the root on Solana</h3>
+              <p>Locks a deposit of about 0.0017 devnet SOL.</p>
+              <div class="actions"><button type="button" id="register">Register</button></div>
+            </li>
+            <li id="step-sign">
+              <h3>Sign in</h3>
+              <p>Your wallet shows a readable Sign-In with Solana message. The post-quantum key signs alongside it.</p>
+              <div class="actions"><button type="button" id="sign">Sign in with both keys</button></div>
+            </li>
+          </ol>
+          <p id="status" role="status"></p>
+          <form id="lookup"><label for="address">Look up any wallet's root</label><div class="row"><input id="address" autocomplete="off" spellcheck="false" maxlength="44" required /><button>Look up</button></div></form>
+          <dl id="found"></dl>
+        </div>
+      </section>
+
+      <section id="use" aria-labelledby="use-h">
+        <h2 id="use-h">Add it to an app</h2>
+        <p>The server takes a web-standard <code>Request</code> and returns a <code>Response</code>, so it fits Next.js, Hono and Express.</p>
+        <pre><code>const qauth = createQAuthEngine({
+  store,                                              // one-time challenges
+  registry: new OnchainRegistry({ rpcUrl, programId }), // roots, read from Solana
+  sessionSecret: process.env.QAUTH_SESSION_SECRET,
+  aud: "app.example",
+});
+
+export const POST = async (request) =&gt; (await qauth.handle(request)) ?? notFound();</code></pre>
+      </section>
+
+      <section id="cost" aria-labelledby="cost-h">
+        <h2 id="cost-h">What it costs</h2>
+        <div class="scroll"><table id="bench"></table></div>
+        <p class="note" id="bench-note"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

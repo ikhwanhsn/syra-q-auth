@@ -1,0 +1,15 @@
+match    fixed seed  0x0101=1,0x0201=1,0x0301=1 WadWXOVfPdSz1OG5yg5Rlw92ZKTqK9tK1e2so81m+Bs=
+match    fixed seed  0x0101=1 2N11nk+7ezHZIw3ZKmxU+onPqVdmKk7dPFONvRrWONo=
+match    fixed seed  0x0101=3,0x0201=2,0x0301=2 e8QCR9BoI2GMUE9hsqrRA68u8/2A2/yg3vuYvYgSVWc=
+match    random seed 0x0101=1,0x0201=1,0x0301=1 vDD6mQh926cjdZcFzcftYZ4bggPbxx1CfKk9clKVwlg=
+match    random seed 0x0101=1 N5KAayTbNSphLM/XkrYNr04rhNHfk9sFqZ8AyUIeeAM=
+match    random seed 0x0101=3,0x0201=2,0x0301=2 kX+kqzZrfvqafRXvN2RHUvcfILf8YdaBBMcrVMNJrCQ=
+match    random seed 0x0101=1,0x0201=1,0x0301=1 0VjVFYxw1zenkqyZuKm/IlBDx8jF9wHxh7dZ9wHPsyg=
+match    random seed 0x0101=1 6Pkd4i4HkBcRWRoL7R8YTlBRK8Ds3VdexpLwA9N6mUI=
+match    random seed 0x0101=3,0x0201=2,0x0301=2 CAGn99PB3CbIntS+NrtyEV5vHVlWDjZ//KGvynYNMck=
+match    random seed 0x0101=1,0x0201=1,0x0301=1 gyYR9FfyJeqBqS5NrLYJRe/vcaYAyNdvRjChcsVLkSU=
+match    random seed 0x0101=1 YfvUPnUK6fjPJ99OQIV3s35ZUWw/Y3d0sYkoQ0s/02A=
+match    random seed 0x0101=3,0x0201=2,0x0301=2 2wSGv5vufSN5d1aiYTv/L/GGJFCyOO6PzADrZ5/EJmQ=
+match    random seed 0x0101=1,0x0201=1,0x0301=1 6tS7njVg3rOIO+dtdWJyjXznUFWZVTiJqErASIEA/nw=
+match    random seed 0x0101=1 oxd0Rt2M5ESJe8Bb8G27nWyv8+NjARKTU8YBW4zLnN4=
+match    random seed 0x0101=3,0x0201=2,0x0301=2 JIROLucpPrK9Ts/Fol967MLjAOh7aOhXrdwnO0bFJ98=

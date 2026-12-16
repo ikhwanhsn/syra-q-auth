@@ -1,0 +1,47 @@
+{
+  "name": "syra-q-auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Experimental post-quantum Sign-In with Solana, backed by the Solana PQ Key Registry",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "server": "tsx packages/server/src/dev.ts",
+    "agent": "tsx examples/agent.ts",
+    "attacker": "tsx examples/attacker.ts",
+    "bench": "tsx scripts/bench.ts",
+    "root": "tsx scripts/root.ts",
+    "local-solana": "tsx scripts/local-solana.ts",
+    "devnet": "tsx scripts/devnet.ts",
+    "compare:rust": "tsx scripts/compare-rust.ts",
+    "web": "npm run dev --workspace web",
+    "web:build": "npm run build --workspace web"
+  },
+  "devDependencies": {
+    "@scure/base": "2.5.1",
+    "@solana/kit": "8.6.0",
+    "@types/express": "5.0.6",
+    "@types/node": "22.19.1",
+    "litesvm": "1.6.4",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@syra-q-auth/client": "0.1.0",
+    "@syra-q-auth/core": "0.1.0",
+    "@syra-q-auth/server": "0.1.0"
+  }
+}
